@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>英検2級 頻出単語クイズ</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--main:#2563eb;--ok:#16a34a;--ng:#dc2626;--text:#1e293b;--sub:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.5}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
+.lead{text-align:center;color:var(--sub);font-size:.9rem;margin:0 0 16px}
+.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:14px}
+.card h2{font-size:.95rem;color:var(--sub);margin:0 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:30%;padding:12px 6px;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:1rem;color:var(--text)}
+.seg button.on{border-color:var(--main);background:#eff4ff;color:var(--main);font-weight:700}
+.btn{display:block;width:100%;min-height:52px;padding:14px;border:0;border-radius:14px;background:var(--main);color:#fff;font-size:1.1rem;font-weight:700}
+.btn.sub{background:#fff;color:var(--main);border:2px solid var(--main);margin-top:10px}
+.btn:active{opacity:.8}
+.hidden{display:none}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--main);width:0;transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--sub);font-size:.85rem;margin-bottom:10px}
+.q{font-size:2rem;font-weight:800;text-align:center;margin:18px 0 4px;word-break:break-word}
+.q.ja{font-size:1.5rem}
+.pos{text-align:center;color:var(--sub);font-size:.85rem;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{min-height:56px;padding:12px 14px;border:2px solid var(--line);background:#fff;border-radius:14px;font-size:1.05rem;text-align:left;color:var(--text)}
+.opt.ok{border-color:var(--ok);background:#ecfdf3;font-weight:700}
+.opt.ng{border-color:var(--ng);background:#fef2f2}
+.opt:disabled{opacity:1}
+.fb{text-align:center;font-weight:700;min-height:1.6em;margin:10px 0 0}
+.fb.ok{color:var(--ok)}.fb.ng{color:var(--ng)}
+.score{font-size:3rem;font-weight:800;text-align:center;color:var(--main);margin:6px 0}
+.rank{text-align:center;color:var(--sub);margin-bottom:10px}
+.wlist{list-style:none;margin:0;padding:0}
+.wlist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.wlist li:last-child{border:0}
+.wlist b{font-size:1.05rem}.wlist span{color:var(--sub);display:block;font-size:.95rem}
+.stat{color:var(--sub);font-size:.85rem;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>英検2級 頻出単語クイズ</h1>
+<p class="lead">スキマ時間に4択でサクッと練習</p>
+
+<section id="home">
+  <div class="card">
+    <h2>出題形式</h2>
+    <div class="seg" id="modeSeg">
+      <button data-v="en2ja" class="on">英語 → 日本語</button>
+      <button data-v="ja2en">日本語 → 英語</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>品詞</h2>
+    <div class="seg" id="posSeg">
+      <button data-v="all" class="on">すべて</button>
+      <button data-v="動">動詞</button>
+      <button data-v="名">名詞</button>
+      <button data-v="形">形容詞</button>
+      <button data-v="副">副詞</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>問題数</h2>
+    <div class="seg" id="numSeg">
+      <button data-v="10" class="on">10問</button>
+      <button data-v="20">20問</button>
+      <button data-v="0">全問</button>
+    </div>
+  </div>
+  <button class="btn" id="start">スタート</button>
+  <button class="btn sub hidden" id="startWeak">苦手な単語だけ練習</button>
+  <p class="stat" id="stat"></p>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="card">
+    <div class="meta"><span id="no"></span><span id="sc"></span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="q" id="qtext"></div>
+    <div class="pos" id="qpos"></div>
+    <div class="opts" id="opts"></div>
+    <p class="fb" id="fb"></p>
+    <button class="btn hidden" id="next" style="margin-top:12px">次へ</button>
+  </div>
+  <button class="btn sub" id="quit">やめる</button>
+</section>
+
+<section id="result" class="hidden">
+  <div class="card">
+    <div class="score" id="rs"></div>
+    <div class="rank" id="rr"></div>
+    <div id="wrongBox" class="hidden">
+      <h2>まちがえた単語</h2>
+      <ul class="wlist" id="wrong"></ul>
+    </div>
+  </div>
+  <button class="btn" id="retryWrong">まちがえた単語をもう一度</button>
+  <button class="btn sub" id="home2">トップへ戻る</button>
+</section>
+</main>
+
+<script>
+// 形式: 英単語|品詞(動/名/形/副)|日本語
+const RAW = `
+accept|動|受け入れる
+achieve|動|達成する
+adapt|動|適応する
+admit|動|認める
+afford|動|(~する)余裕がある
+announce|動|発表する
+apologize|動|謝る
+appreciate|動|感謝する
+approach|動|近づく / 取り組む
+argue|動|主張する / 議論する
+arrange|動|手配する / 整える
+attract|動|引きつける
+avoid|動|避ける
+benefit|動|利益を得る
+blame|動|責める
+broadcast|動|放送する
+calculate|動|計算する
+cancel|動|取り消す
+cause|動|引き起こす
+celebrate|動|祝う
+challenge|動|挑戦する
+cheat|動|ごまかす / カンニングする
+collect|動|集める
+communicate|動|意思疎通する
+compare|動|比較する
+compete|動|競争する
+complain|動|不満を言う
+concentrate|動|集中する
+conclude|動|結論づける
+consider|動|よく考える
+contain|動|含む
+continue|動|続ける
+contribute|動|貢献する
+convince|動|納得させる
+cooperate|動|協力する
+create|動|創造する
+damage|動|傷つける
+decrease|動|減少する
+deliver|動|配達する
+depend|動|頼る / 次第である
+describe|動|説明する / 描写する
+design|動|設計する
+destroy|動|破壊する
+develop|動|発展させる
+discover|動|発見する
+discuss|動|話し合う
+divide|動|分ける
+donate|動|寄付する
+earn|動|稼ぐ
+encourage|動|励ます
+enjoy|動|楽しむ
+escape|動|逃げる
+establish|動|設立する
+examine|動|調べる
+exchange|動|交換する
+expect|動|予期する
+explain|動|説明する
+explore|動|探検する
+express|動|表現する
+fail|動|失敗する
+focus|動|集中する
+force|動|強制する
+forgive|動|許す
+gather|動|集まる / 集める
+grow|動|成長する
+guess|動|推測する
+handle|動|扱う
+hire|動|雇う
+hurry|動|急ぐ
+ignore|動|無視する
+imagine|動|想像する
+improve|動|改善する
+include|動|含む
+increase|動|増加する
+influence|動|影響を与える
+inform|動|知らせる
+injure|動|傷つける
+invent|動|発明する
+invite|動|招待する
+involve|動|巻き込む / 含む
+judge|動|判断する
+manage|動|なんとか~する / 管理する
+mention|動|言及する
+notice|動|気づく
+obtain|動|手に入れる
+occur|動|起こる
+offer|動|申し出る
+operate|動|操作する / 手術する
+order|動|注文する / 命じる
+organize|動|組織する / 整理する
+participate|動|参加する
+perform|動|行う / 演じる
+persuade|動|説得する
+polish|動|磨く
+predict|動|予測する
+prefer|動|~の方を好む
+prepare|動|準備する
+prevent|動|防ぐ
+produce|動|生産する
+promise|動|約束する
+protect|動|守る
+provide|動|提供する
+publish|動|出版する
+realize|動|気づく
+recognize|動|認識する
+recommend|動|勧める
+reduce|動|減らす
+refuse|動|断る
+regret|動|後悔する
+relax|動|くつろぐ
+rely|動|頼る
+remain|動|~のままである
+remind|動|思い出させる
+repair|動|修理する
+replace|動|取り替える
+represent|動|代表する
+require|動|必要とする
+rescue|動|救助する
+research|動|研究する
+reserve|動|予約する
+respect|動|尊敬する
+respond|動|応答する
+reveal|動|明らかにする
+satisfy|動|満足させる
+search|動|探す
+select|動|選ぶ
+separate|動|分ける
+settle|動|落ち着く / 解決する
+share|動|共有する
+suffer|動|苦しむ
+suggest|動|提案する
+suppose|動|思う / 仮定する
+survive|動|生き残る
+tend|動|~しがちである
+translate|動|翻訳する
+treat|動|扱う / 治療する
+trust|動|信頼する
+warn|動|警告する
+worry|動|心配する
+ability|名|能力
+accident|名|事故
+advantage|名|利点
+adventure|名|冒険
+advice|名|助言
+agriculture|名|農業
+ambition|名|大志
+ancestor|名|祖先
+appointment|名|約束 / 予約
+atmosphere|名|雰囲気 / 大気
+audience|名|観客
+average|名|平均
+behavior|名|行動
+budget|名|予算
+campaign|名|運動 / キャンペーン
+ceremony|名|儀式
+century|名|世紀
+champion|名|優勝者
+chance|名|機会
+climate|名|気候
+competition|名|競争 / 大会
+condition|名|状態 / 条件
+conference|名|会議
+confidence|名|自信
+consequence|名|結果
+couple|名|夫婦 / 2、3
+crime|名|犯罪
+culture|名|文化
+custom|名|習慣
+damage|名|被害
+danger|名|危険
+debate|名|討論
+decade|名|10年間
+degree|名|程度 / 学位 / 度
+disaster|名|災害
+distance|名|距離
+earthquake|名|地震
+economy|名|経済
+education|名|教育
+effort|名|努力
+emergency|名|緊急事態
+energy|名|エネルギー
+environment|名|環境
+equipment|名|設備
+experience|名|経験
+experiment|名|実験
+fashion|名|流行
+female|名|女性
+flood|名|洪水
+fortune|名|運 / 財産
+generation|名|世代
+government|名|政府
+habit|名|習慣
+harvest|名|収穫
+health|名|健康
+heritage|名|遺産
+income|名|収入
+industry|名|産業
+influence|名|影響
+insect|名|昆虫
+instrument|名|楽器 / 器具
+invention|名|発明
+journey|名|旅
+knowledge|名|知識
+language|名|言語
+local|名|地元の人
+male|名|男性
+memory|名|記憶
+method|名|方法
+miracle|名|奇跡
+museum|名|博物館
+nature|名|自然
+opinion|名|意見
+opportunity|名|機会
+passenger|名|乗客
+patient|名|患者
+pollution|名|汚染
+poverty|名|貧困
+principal|名|校長
+priority|名|優先事項
+profit|名|利益
+project|名|計画
+quality|名|質
+reason|名|理由
+recipe|名|レシピ
+refund|名|払い戻し
+resource|名|資源
+responsibility|名|責任
+result|名|結果
+review|名|批評 / 復習
+risk|名|危険
+role|名|役割
+scholarship|名|奨学金
+schedule|名|予定
+shortage|名|不足
+society|名|社会
+species|名|種
+statement|名|声明
+suggestion|名|提案
+survey|名|調査
+tradition|名|伝統
+trend|名|傾向
+volunteer|名|ボランティア
+wisdom|名|知恵
+ancient|形|古代の
+anxious|形|心配な
+available|形|利用できる
+aware|形|気づいている
+awful|形|ひどい
+brilliant|形|見事な / 輝く
+careful|形|注意深い
+cheap|形|安い
+common|形|一般的な
+complete|形|完全な
+convenient|形|便利な
+curious|形|好奇心の強い
+dangerous|形|危険な
+dairy|形|乳製品の
+delicious|形|おいしい
+domestic|形|国内の / 家庭の
+effective|形|効果的な
+efficient|形|効率的な
+electric|形|電気の
+enormous|形|巨大な
+essential|形|不可欠な
+exact|形|正確な
+familiar|形|よく知られた
+fantastic|形|素晴らしい
+foreign|形|外国の
+formal|形|正式な
+generous|形|気前のよい
+global|形|世界的な
+helpful|形|役に立つ
+honest|形|正直な
+impossible|形|不可能な
+independent|形|独立した
+international|形|国際的な
+junior|形|年下の
+latest|形|最新の
+likely|形|~しそうな
+local|形|地元の
+medical|形|医学の
+mental|形|精神の
+modern|形|現代の
+necessary|形|必要な
+negative|形|否定的な
+nervous|形|緊張した
+official|形|公式の
+ordinary|形|普通の
+patient|形|辛抱強い
+peaceful|形|平和な
+personal|形|個人的な
+polite|形|礼儀正しい
+popular|形|人気のある
+positive|形|前向きな
+powerful|形|強力な
+practical|形|実用的な
+private|形|私的な
+public|形|公共の
+rare|形|まれな
+ready|形|準備ができた
+recent|形|最近の
+reliable|形|信頼できる
+responsible|形|責任がある
+rough|形|荒い
+safe|形|安全な
+scared|形|怖がった
+serious|形|深刻な / 真剣な
+severe|形|厳しい
+sharp|形|鋭い
+similar|形|似ている
+simple|形|簡単な
+single|形|たった1つの / 独身の
+smooth|形|滑らかな
+social|形|社会の
+special|形|特別な
+strict|形|厳しい
+sudden|形|突然の
+suitable|形|適した
+terrible|形|ひどい
+tight|形|きつい
+typical|形|典型的な
+unusual|形|普通でない
+useful|形|役に立つ
+valuable|形|価値のある
+various|形|さまざまな
+wealthy|形|裕福な
+wild|形|野生の
+absolutely|副|完全に
+accidentally|副|偶然に
+actually|副|実は
+apparently|副|どうやら
+approximately|副|およそ
+carefully|副|注意深く
+certainly|副|確かに
+clearly|副|はっきりと
+completely|副|完全に
+currently|副|現在
+definitely|副|間違いなく
+directly|副|直接に
+eventually|副|結局は
+exactly|副|正確に
+extremely|副|極端に
+fortunately|副|幸運にも
+frankly|副|率直に言って
+frequently|副|頻繁に
+gradually|副|だんだんと
+hardly|副|ほとんど~ない
+immediately|副|すぐに
+instead|副|その代わりに
+likely|副|おそらく
+mainly|副|主に
+merely|副|単に
+nearly|副|ほとんど
+nevertheless|副|それにもかかわらず
+normally|副|通常は
+obviously|副|明らかに
+occasionally|副|時々
+otherwise|副|そうでなければ
+perhaps|副|たぶん
+properly|副|適切に
+rapidly|副|急速に
+rarely|副|めったに~ない
+recently|副|最近
+seriously|副|真剣に
+shortly|副|まもなく
+slightly|副|わずかに
+suddenly|副|突然
+temporarily|副|一時的に
+thoroughly|副|徹底的に
+totally|副|全く
+typically|副|典型的に
+unfortunately|副|残念ながら
+usually|副|普通は
+whenever|副|~するときはいつでも
+`;
+const WORDS = RAW.trim().split("\n").map(l=>{const [en,pos,ja]=l.split("|");return {en,pos,ja};})
+  // 同じ綴り・同じ品詞の重複を除外
+  .filter((w,i,a)=>a.findIndex(x=>x.en===w.en&&x.pos===w.pos)===i);
+const POSNAME={動:"動詞",名:"名詞",形:"形容詞",副:"副詞"};
+
+const $=id=>document.getElementById(id);
+const sel={mode:"en2ja",pos:"all",num:"10"};
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+let weak=new Set(store.get("eiken2_weak",[]));
+let best=store.get("eiken2_best",{});
+let qs=[],idx=0,score=0,wrongs=[],answered=false,lastMode="en2ja";
+
+const key=w=>w.en+"|"+w.pos;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+function show(id){["home","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+
+function bindSeg(id,k){
+  $(id).addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    [...$(id).children].forEach(c=>c.classList.toggle("on",c===b));
+    sel[k]=b.dataset.v;
+  });
+}
+bindSeg("modeSeg","mode");bindSeg("posSeg","pos");bindSeg("numSeg","num");
+
+function refreshHome(){
+  $("startWeak").classList.toggle("hidden",weak.size===0);
+  $("startWeak").textContent=`苦手な単語だけ練習(${weak.size}語)`;
+  const b=best[sel.mode];
+  $("stat").textContent=`収録 ${WORDS.length}語`+(b!=null?` ／ 最高正答率 ${b}%`:"");
+}
+
+function startQuiz(pool,mode){
+  lastMode=mode;
+  qs=shuffle(pool);
+  idx=0;score=0;wrongs=[];
+  show("quiz");render();
+}
+
+function render(){
+  answered=false;
+  const w=qs[idx],mode=lastMode;
+  $("no").textContent=`${idx+1} / ${qs.length}`;
+  $("sc").textContent=`正解 ${score}`;
+  $("bar").style.width=(idx/qs.length*100)+"%";
+  const q=$("qtext");
+  q.textContent=mode==="en2ja"?w.en:w.ja;
+  q.classList.toggle("ja",mode==="ja2en");
+  $("qpos").textContent=`【${POSNAME[w.pos]}】`;
+  // 誤答選択肢:同じ品詞から優先、答えと同じ表示文字列は除外
+  const ans=mode==="en2ja"?w.ja:w.en;
+  const disp=x=>mode==="en2ja"?x.ja:x.en;
+  let cand=WORDS.filter(x=>x.pos===w.pos&&disp(x)!==ans);
+  if(cand.length<3)cand=WORDS.filter(x=>disp(x)!==ans);
+  const seen=new Set([ans]),wrong=[];
+  for(const x of shuffle(cand)){if(!seen.has(disp(x))){seen.add(disp(x));wrong.push(x);}if(wrong.length===3)break;}
+  const opts=shuffle([w,...wrong]);
+  const box=$("opts");box.innerHTML="";
+  opts.forEach(o=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=disp(o);
+    b.onclick=()=>choose(b,o===w,w,box);
+    box.appendChild(b);
+  });
+  $("fb").textContent="";$("fb").className="fb";
+  $("next").classList.add("hidden");
+}
+
+function choose(btn,ok,w,box){
+  if(answered)return;answered=true;
+  const ans=lastMode==="en2ja"?w.ja:w.en;
+  [...box.children].forEach(b=>{b.disabled=true;if(b.textContent===ans)b.classList.add("ok");});
+  if(ok){score++;weak.delete(key(w));$("fb").textContent="⭕ 正解!";$("fb").className="fb ok";}
+  else{btn.classList.add("ng");wrongs.push(w);weak.add(key(w));$("fb").textContent=`❌ 正解は「${ans}」(${w.en} = ${w.ja})`;$("fb").className="fb ng";}
+  store.set("eiken2_weak",[...weak]);
+  $("sc").textContent=`正解 ${score}`;
+  $("next").textContent=idx===qs.length-1?"結果を見る":"次へ";
+  $("next").classList.remove("hidden");
+  $("next").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+
+$("next").onclick=()=>{idx++;idx>=qs.length?finish():render();};
+
+function finish(){
+  $("bar").style.width="100%";
+  const pct=Math.round(score/qs.length*100);
+  $("rs").textContent=`${score} / ${qs.length}`;
+  $("rr").textContent=`正答率 ${pct}% ` + (pct>=90?"🎉 すばらしい!":pct>=70?"👍 あと少し!":"💪 くり返して覚えよう");
+  if(qs.length>=10&&(best[lastMode]==null||pct>best[lastMode])){best[lastMode]=pct;store.set("eiken2_best",best);}
+  const wl=$("wrong");wl.innerHTML="";
+  wrongs.forEach(w=>{const li=document.createElement("li");li.innerHTML=`<b></b><span></span>`;li.firstChild.textContent=w.en;li.lastChild.textContent=`${w.ja}(${POSNAME[w.pos]})`;wl.appendChild(li);});
+  $("wrongBox").classList.toggle("hidden",wrongs.length===0);
+  $("retryWrong").classList.toggle("hidden",wrongs.length===0);
+  show("result");
+}
+
+$("start").onclick=()=>{
+  let pool=WORDS.filter(w=>sel.pos==="all"||w.pos===sel.pos);
+  const n=+sel.num;
+  pool=shuffle(pool);if(n>0)pool=pool.slice(0,n);
+  startQuiz(pool,sel.mode);
+};
+$("startWeak").onclick=()=>{
+  const pool=WORDS.filter(w=>weak.has(key(w)));
+  if(pool.length)startQuiz(pool,sel.mode);
+};
+$("retryWrong").onclick=()=>startQuiz(wrongs.slice(),lastMode);
+$("home2").onclick=()=>{refreshHome();show("home");};
+$("quit").onclick=()=>{if(confirm("クイズをやめますか?")){refreshHome();show("home");}};
+["modeSeg"].forEach(id=>$(id).addEventListener("click",refreshHome));
+refreshHome();
+</script>
+</body>
+</html>

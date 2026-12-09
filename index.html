@@ -107,6 +107,7 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
 </section>
 </main>
 
+<script src="words-more.js"></script>
 <script>
 // 形式: 英単語|品詞(動/名/形/副)|日本語
 const RAW = `
@@ -150,7 +151,7 @@ damage|動|傷つける
 decrease|動|減少する
 deliver|動|配達する
 depend|動|頼る / 次第である
-describe|動|説明する / 描写する
+describe|動|描写する / 述べる
 design|動|設計する
 destroy|動|破壊する
 develop|動|発展させる
@@ -485,7 +486,7 @@ unfortunately|副|残念ながら
 usually|副|普通は
 whenever|副|~するときはいつでも
 `;
-const WORDS = RAW.trim().split("\n").map(l=>{const [en,pos,ja]=l.split("|");return {en,pos,ja};})
+const WORDS = (RAW.trim()+"\n"+(typeof RAW_MORE==="string"?RAW_MORE.trim():"")).trim().split("\n").map(l=>{const [en,pos,ja]=l.split("|");return {en,pos,ja};})
   // 同じ綴り・同じ品詞の重複を除外
   .filter((w,i,a)=>a.findIndex(x=>x.en===w.en&&x.pos===w.pos)===i);
 const POSNAME={動:"動詞",名:"名詞",形:"形容詞",副:"副詞"};
@@ -540,8 +541,10 @@ function render(){
   // 誤答選択肢:同じ品詞から優先、答えと同じ表示文字列は除外
   const ans=mode==="en2ja"?w.ja:w.en;
   const disp=x=>mode==="en2ja"?x.ja:x.en;
-  let cand=WORDS.filter(x=>x.pos===w.pos&&disp(x)!==ans);
-  if(cand.length<3)cand=WORDS.filter(x=>disp(x)!==ans);
+  // 同義語(同じ日本語訳・同じ英単語)は誤答に混ぜない
+  const ok=x=>x.en!==w.en&&x.ja!==w.ja&&disp(x)!==ans;
+  let cand=WORDS.filter(x=>x.pos===w.pos&&ok(x));
+  if(cand.length<3)cand=WORDS.filter(ok);
   const seen=new Set([ans]),wrong=[];
   for(const x of shuffle(cand)){if(!seen.has(disp(x))){seen.add(disp(x));wrong.push(x);}if(wrong.length===3)break;}
   const opts=shuffle([w,...wrong]);

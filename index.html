@@ -140,6 +140,8 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
     <p class="empty hidden" id="histEmpty">該当する履歴はありません</p>
   </div>
   <button class="btn" id="histPractice">この一覧から出題</button>
+  <button class="btn sub" id="histExpCsv">履歴をエクスポート(CSV・Excel用)</button>
+  <button class="btn sub" id="histExpJson">履歴をエクスポート(JSON・バックアップ)</button>
   <button class="btn sub" id="histClear">履歴をすべて消す</button>
   <button class="btn sub" id="histBack">トップへ戻る</button>
 </section>
@@ -769,6 +771,26 @@ $("openHist").onclick=()=>{renderHist();show("hist");};
 $("histBack").onclick=()=>{refreshHome();show("home");};
 $("histPractice").onclick=()=>{const pool=histRows(sel.hist).map(r=>r.w);if(pool.length)startQuiz(pool,sel.mode);};
 $("histClear").onclick=()=>{if(confirm("学習履歴(ミスの記録と習得済みの語)をすべて消しますか?(元に戻せません)")){hist={};saveHist();renderHist();}};
+// ---- 履歴エクスポート ----
+const APP_ID="eiken2";
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}
+const ymd=t=>{if(!t)return "";const d=new Date(t),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;};
+function exportHist(kind){
+  if(!Object.keys(hist).length){alert("エクスポートできる学習履歴がまだありません。");return;}
+  const stamp=ymd(Date.now()).replace(/-/g,"");
+  if(kind==="json"){
+    dl(`${APP_ID}-history-${stamp}.json`,JSON.stringify({app:APP_ID,exportedAt:new Date().toISOString(),hist,log,best},null,2),"application/json");
+    return;
+  }
+  const map=new Map(WORDS.map(w=>[key(w),w]));
+  const esc=v=>{v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const rows=[["英語","品詞","意味","ミス回数","正解回数","連続正解","状態","最終ミス日","最終回答日"]];
+  Object.keys(hist).forEach(k=>{const h=hist[k],w=map.get(k);if(!w)return;const st=streak(h);
+    rows.push([w.en,POSNAME[w.pos],w.ja,h.w||0,h.c||0,st,st>=MASTER?"習得済み":(h.w>0?"未克服":"学習中"),ymd(h.t),ymd(h.u)]);});
+  dl(`${APP_ID}-history-${stamp}.csv`,"\ufeff"+rows.map(r=>r.map(esc).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+}
+$("histExpCsv").onclick=()=>exportHist("csv");
+$("histExpJson").onclick=()=>exportHist("json");
 refreshHome();
 </script>
 </body>

@@ -30,9 +30,9 @@ delivery|名|配達
 democracy|名|民主主義
 desire|名|願望
 detective|名|刑事
-development|名|発達
+development|名|発達 / 開発
 device|名|装置
-director|名|監督
+director|名|監督 / 取締役
 disappointment|名|失望
 discrimination|名|差別
 drawback|名|欠点
@@ -51,7 +51,7 @@ illness|名|病気
 importance|名|重要性
 inheritance|名|相続
 inquiry|名|問い合わせ
-instructor|名|指導者
+instructor|名|指導員 / 講師
 insurance|名|保険
 intention|名|意図
 inventor|名|発明家
@@ -76,10 +76,10 @@ philosophy|名|哲学
 pleasure|名|喜び
 politician|名|政治家
 popularity|名|人気
-producer|名|生産者
+producer|名|生産者 / (映画などの)プロデューサー
 professor|名|教授
-proportion|名|割合
-quantity|名|量
+proportion|名|割合 / 釣り合い
+quantity|名|(数えられる)数量
 referee|名|審判
 renovation|名|改装
 researcher|名|研究者
@@ -89,13 +89,13 @@ semester|名|学期
 sensation|名|感覚
 souvenir|名|土産
 surgeon|名|外科医
-surgery|名|手術
+surgery|名|外科手術 / 外科
 tendency|名|傾向
 tourism|名|観光業
 tragedy|名|悲劇
 translation|名|翻訳
 treasure|名|宝物
-treatment|名|治療
+treatment|名|治療 / 扱い
 witness|名|目撃者
 workforce|名|労働力
 adopt|動|採用する
@@ -111,8 +111,8 @@ conceal|動|隠す
 congratulate|動|祝う
 crawl|動|はう
 deceive|動|だます
-decline|動|衰える / 断る
-demonstrate|動|実演する
+decline|動|衰える / 断る / 減少する
+demonstrate|動|実演する / 証明する
 depart|動|出発する
 ensure|動|確実にする
 execute|動|実行する
@@ -127,7 +127,7 @@ overlap|動|重なる
 overuse|動|使いすぎる
 perceive|動|知覚する
 postpone|動|延期する
-prohibit|動|禁止する
+prohibit|動|(法・規則で)禁止する
 purchase|動|購入する
 regard|動|~とみなす
 register|動|登録する
@@ -153,7 +153,7 @@ educational|形|教育的な
 elegant|形|優雅な
 elementary|形|初歩の
 environmental|形|環境の
-everyday|形|毎日の
+everyday|形|日常の
 fascinated|形|魅了された
 frustrated|形|いらだった
 handmade|形|手作りの
@@ -161,7 +161,7 @@ healthy|形|健康な
 historical|形|歴史の
 inconvenient|形|不便な
 indoor|形|屋内の
-intellectual|形|知的な
+intellectual|形|知的な / 知性の高い
 internal|形|内部の
 jealous|形|ねたんでいる
 mistaken|形|誤った
@@ -192,7 +192,7 @@ cheerfully|副|元気よく
 comfortably|副|快適に
 continuously|副|絶え間なく
 farther|副|もっと遠くに
-further|副|さらに
+further|副|さらに遠くに / それ以上
 gently|副|優しく
 increasingly|副|ますます
 indirectly|副|間接的に
@@ -200,12 +200,12 @@ instantly|副|即座に
 luckily|副|運よく
 nearby|副|近くに
 quietly|副|静かに
-rather|副|むしろ
+rather|副|むしろ / かなり
 repeatedly|副|繰り返して
 seldom|副|めったに~ない
 someday|副|いつか
 terribly|副|ひどく
-throughout|副|~の至る所で
+throughout|副|~の至る所で / ~の間ずっと
 unfairly|副|不公平に
 within|副|~以内に
 ask about|熟|~について尋ねる

@@ -16,7 +16,7 @@ take off|熟|脱ぐ / 離陸する
 take place|熟|行われる
 take advantage of|熟|~を利用する
 take over|熟|引き継ぐ
-take up|熟|(趣味などを)始める
+take up|熟|(趣味などを)始める / (場所・時間を)取る
 take after|熟|~に似ている
 take turns|熟|交代でする
 take out|熟|取り出す
@@ -34,7 +34,7 @@ turn into|熟|~に変わる
 turn out|熟|~と判明する
 put off|熟|延期する
 put on|熟|着る
-put out|熟|(火を)消す
+put out|熟|(火・明かりを)消す
 put up with|熟|~を我慢する
 put away|熟|片付ける
 put together|熟|組み立てる
@@ -91,7 +91,7 @@ bring back|熟|持ち帰る / 思い出させる
 bring about|熟|引き起こす
 bring out|熟|引き出す
 call off|熟|中止する
-call on|熟|訪問する
+call on|熟|訪問する / (人に)求める
 call up|熟|電話をかける
 carry out|熟|実行する
 carry on|熟|続ける
@@ -136,7 +136,7 @@ have fun|熟|楽しむ
 have a good time|熟|楽しく過ごす
 have in mind|熟|考えている
 hold on|熟|待つ
-hold up|熟|遅らせる
+hold up|熟|遅らせる / 持ちこたえる
 hurry up|熟|急ぐ
 keep in touch with|熟|~と連絡を取り続ける
 keep an eye on|熟|~から目を離さない
@@ -258,7 +258,7 @@ in need of|熟|~を必要として
 in favor of|熟|~に賛成して
 in trouble|熟|困って
 in person|熟|直接
-in turn|熟|順番に
+in turn|熟|順番に / 今度は
 in the middle of|熟|~の最中に
 in the long run|熟|長い目で見れば
 on time|熟|時間通りに
@@ -267,7 +267,7 @@ on the other hand|熟|他方
 on one's way to|熟|~へ行く途中
 on sale|熟|売り出し中の
 on average|熟|平均して
-on behalf of|熟|~を代表して
+on behalf of|熟|~を代表して / ~の代わりに
 out of order|熟|故障して
 out of date|熟|時代遅れの
 out of stock|熟|在庫切れで
@@ -283,8 +283,8 @@ thanks to|熟|~のおかげで
 due to|熟|~が原因で
 as a result|熟|結果として
 as well as|熟|~だけでなく
-as long as|熟|~する限り
-as far as|熟|~する限り
+as long as|熟|~する限り(条件) / ~しさえすれば
+as far as|熟|~する限り(範囲)
 as if|熟|まるで~のように
 as usual|熟|いつものように
 as for|熟|~に関しては

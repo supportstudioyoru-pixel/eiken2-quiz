@@ -185,13 +185,13 @@ admit|動|認める
 afford|動|(~する)余裕がある
 announce|動|発表する
 apologize|動|謝る
-appreciate|動|感謝する
+appreciate|動|感謝する / 価値を認める
 approach|動|近づく / 取り組む
 argue|動|主張する / 議論する
 arrange|動|手配する / 整える
 attract|動|引きつける
 avoid|動|避ける
-benefit|動|利益を得る
+benefit|動|利益を得る / 利益をもたらす
 blame|動|責める
 broadcast|動|放送する
 calculate|動|計算する
@@ -214,7 +214,7 @@ contribute|動|貢献する
 convince|動|納得させる
 cooperate|動|協力する
 create|動|創造する
-damage|動|傷つける
+damage|動|損害を与える
 decrease|動|減少する
 deliver|動|配達する
 depend|動|頼る / 次第である
@@ -281,7 +281,7 @@ promise|動|約束する
 protect|動|守る
 provide|動|提供する
 publish|動|出版する
-realize|動|気づく
+realize|動|(はっきり)悟る / 実現する
 recognize|動|認識する
 recommend|動|勧める
 reduce|動|減らす
@@ -323,7 +323,7 @@ advantage|名|利点
 adventure|名|冒険
 advice|名|助言
 agriculture|名|農業
-ambition|名|大志
+ambition|名|野心 / 大志
 ancestor|名|祖先
 appointment|名|約束 / 予約
 atmosphere|名|雰囲気 / 大気
@@ -335,7 +335,7 @@ campaign|名|運動 / キャンペーン
 ceremony|名|儀式
 century|名|世紀
 champion|名|優勝者
-chance|名|機会
+chance|名|機会 / 可能性 / 偶然
 climate|名|気候
 competition|名|競争 / 大会
 condition|名|状態 / 条件
@@ -345,7 +345,7 @@ consequence|名|結果
 couple|名|夫婦 / 2、3
 crime|名|犯罪
 culture|名|文化
-custom|名|習慣
+custom|名|(社会の)習慣・慣習 / (customs)税関
 damage|名|被害
 danger|名|危険
 debate|名|討論
@@ -369,7 +369,7 @@ flood|名|洪水
 fortune|名|運 / 財産
 generation|名|世代
 government|名|政府
-habit|名|習慣
+habit|名|(個人の)習慣・癖
 harvest|名|収穫
 health|名|健康
 heritage|名|遺産
@@ -390,7 +390,7 @@ miracle|名|奇跡
 museum|名|博物館
 nature|名|自然
 opinion|名|意見
-opportunity|名|機会
+opportunity|名|好機 / 機会
 passenger|名|乗客
 patient|名|患者
 pollution|名|汚染
@@ -443,7 +443,7 @@ electric|形|電気の
 enormous|形|巨大な
 essential|形|不可欠な
 exact|形|正確な
-familiar|形|よく知られた
+familiar|形|よく知っている / よく知られた
 fantastic|形|素晴らしい
 foreign|形|外国の
 formal|形|正式な
@@ -505,7 +505,7 @@ valuable|形|価値のある
 various|形|さまざまな
 wealthy|形|裕福な
 wild|形|野生の
-absolutely|副|完全に
+absolutely|副|絶対に / まったく
 accidentally|副|偶然に
 actually|副|実は
 apparently|副|どうやら
@@ -655,7 +655,11 @@ function render(){
   const ans=mode==="en2ja"?w.ja:w.en;
   const disp=x=>mode==="en2ja"?x.ja:x.en;
   // 同義語(同じ日本語訳・同じ英単語)は誤答に混ぜない
-  const ok=x=>x.en!==w.en&&x.ja!==w.ja&&disp(x)!==ans;
+  // 日本語訳の意味(「 / 」区切り)が1つでも重なる語は誤答に混ぜない(正解が複数になるのを防ぐ)
+  const toks=s=>s.replace(/[(（][^)）]*[)）]/g,"").split("/").map(t=>t.trim()).filter(Boolean);
+  const wt=toks(w.ja);
+  const clash=x=>toks(x.ja).some(a=>wt.some(b=>a===b||(Math.min(a.length,b.length)>=4&&(a.includes(b)||b.includes(a)))));
+  const ok=x=>x.en!==w.en&&x.ja!==w.ja&&disp(x)!==ans&&!clash(x);
   let cand=WORDS.filter(x=>x.pos===w.pos&&ok(x));
   if(cand.length<3)cand=WORDS.filter(ok);
   const seen=new Set([ans]),wrong=[];

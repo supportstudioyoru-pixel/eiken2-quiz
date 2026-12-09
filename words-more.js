@@ -3,7 +3,7 @@ const RAW_MORE = `
 abandon|動|見捨てる
 absorb|動|吸収する
 accompany|動|同行する
-accuse|動|非難する
+accuse|動|告発する / 非難する
 acquire|動|手に入れる
 adjust|動|調整する
 advertise|動|宣伝する
@@ -16,7 +16,7 @@ appoint|動|任命する
 approve|動|承認する
 assist|動|手伝う
 assume|動|仮定する
-attach|動|取り付ける
+attach|動|取り付ける / 添付する
 attempt|動|試みる
 attend|動|出席する
 bend|動|曲げる
@@ -49,12 +49,12 @@ delay|動|遅らせる
 deny|動|否定する
 deserve|動|~に値する
 detect|動|見つける
-determine|動|決心する
+determine|動|決心する / 決定する
 devote|動|捧げる
 dig|動|掘る
 disappear|動|消える
 disappoint|動|がっかりさせる
-dismiss|動|解雇する
+dismiss|動|解雇する / 退ける
 display|動|展示する
 distribute|動|配布する
 disturb|動|邪魔する
@@ -69,12 +69,12 @@ evolve|動|進化する
 exist|動|存在する
 expand|動|拡大する
 expose|動|さらす
-extend|動|伸ばす
+extend|動|伸ばす / 延長する
 fasten|動|留める
 fix|動|修理する / 固定する
 flow|動|流れる
 fold|動|折りたたむ
-forbid|動|禁止する
+forbid|動|(個人が)禁じる
 found|動|創立する
 gain|動|得る
 govern|動|統治する
@@ -87,7 +87,7 @@ illustrate|動|図解する
 imitate|動|まねる
 impress|動|感動させる
 indicate|動|示す
-insist|動|主張する
+insist|動|強く主張する / 言い張る
 inspire|動|奮い立たせる
 install|動|設置する
 intend|動|~するつもりである
@@ -137,7 +137,7 @@ spread|動|広がる
 squeeze|動|絞る
 stare|動|じっと見つめる
 steal|動|盗む
-stretch|動|伸ばす
+stretch|動|引き伸ばす / 伸びをする
 strike|動|打つ
 struggle|動|もがく
 submit|動|提出する
@@ -162,7 +162,7 @@ undergo|動|経験する
 unite|動|団結する
 upset|動|動揺させる
 urge|動|促す
-vanish|動|消える
+vanish|動|(突然)消え去る
 vary|動|変わる
 wander|動|さまよう
 weigh|動|重さを量る
@@ -172,14 +172,14 @@ access|名|利用する権利 / アクセス
 accent|名|なまり
 achievement|名|達成
 addition|名|追加
-admission|名|入場
+admission|名|入場 / 入学許可 / 承認
 adult|名|大人
 aid|名|援助
 alarm|名|警報
 amount|名|量
 anniversary|名|記念日
 application|名|申し込み
-area|名|地域
+area|名|区域 / 面積 / 分野
 arrival|名|到着
 article|名|記事
 assistant|名|助手
@@ -195,7 +195,7 @@ barrier|名|障壁
 basis|名|基礎
 battle|名|戦い
 beauty|名|美
-bill|名|請求書
+bill|名|請求書 / 法案 / (米)紙幣
 biology|名|生物学
 blank|名|空白
 blanket|名|毛布
@@ -205,9 +205,9 @@ branch|名|枝 / 支店
 breath|名|息
 bridge|名|橋
 brochure|名|パンフレット
-cabin|名|小屋
+cabin|名|小屋 / 船室
 capital|名|首都 / 資本
-career|名|経歴
+career|名|職歴・経歴 / (生涯の)職業
 cell|名|細胞
 certificate|名|証明書
 charge|名|料金
@@ -220,13 +220,13 @@ collection|名|収集
 colleague|名|同僚
 comfort|名|快適さ
 comment|名|意見
-commercial|名|広告
+commercial|名|(テレビ・ラジオの)コマーシャル
 community|名|地域社会
 contest|名|コンテスト
 context|名|文脈
 contract|名|契約
 contrast|名|対照
-control|名|支配
+control|名|支配 / 制御
 copy|名|写し
 courage|名|勇気
 court|名|裁判所 / コート
@@ -241,12 +241,12 @@ department|名|部門
 desert|名|砂漠
 destination|名|目的地
 detail|名|詳細
-diet|名|食事
+diet|名|食事 / 食事制限
 direction|名|方向
 discount|名|割引
 discovery|名|発見
 discussion|名|議論
-disease|名|病気
+disease|名|疾患 / 病気
 document|名|書類
 donation|名|寄付
 drought|名|干ばつ
@@ -272,18 +272,18 @@ factor|名|要因
 factory|名|工場
 failure|名|失敗
 fare|名|運賃
-fault|名|過失
-feature|名|特徴
-fee|名|料金
+fault|名|過失 / 欠点 / 責任
+feature|名|特徴 / 呼び物 / 特集
+fee|名|(専門職への)報酬 / 授業料
 festival|名|祭り
-fiction|名|小説
+fiction|名|小説 / 作り話
 figure|名|数字 / 姿
-flight|名|飛行
+flight|名|飛行 / (飛行機の)便
 flavor|名|風味
 force|名|力
 forecast|名|予報
 formula|名|公式
-foundation|名|基礎
+foundation|名|基礎 / 財団 / 設立
 frame|名|枠
 freedom|名|自由
 friendship|名|友情
@@ -306,7 +306,7 @@ history|名|歴史
 honor|名|名誉
 housework|名|家事
 humor|名|ユーモア
-identity|名|身元
+identity|名|身元 / 同一性 / アイデンティティ
 image|名|画像
 impact|名|衝撃
 impression|名|印象
@@ -314,7 +314,7 @@ improvement|名|改善
 individual|名|個人
 infection|名|感染
 information|名|情報
-ingredient|名|材料
+ingredient|名|(料理の)材料 / 成分
 injury|名|けが
 instruction|名|指示
 intelligence|名|知能
@@ -329,7 +329,7 @@ labor|名|労働
 landscape|名|景色
 law|名|法律
 layer|名|層
-leader|名|指導者
+leader|名|指導者 / リーダー
 lecture|名|講義
 level|名|水準
 lifestyle|名|生活様式
@@ -341,12 +341,12 @@ luggage|名|荷物
 machine|名|機械
 magazine|名|雑誌
 majority|名|大多数
-manner|名|方法 / 態度
+manner|名|方法 / 作法(manners)
 manufacturer|名|製造業者
 margin|名|余白
 mass|名|大量
-material|名|材料
-meal|名|食事
+material|名|材料 / 資料
+meal|名|(1回の)食事
 meaning|名|意味
 medicine|名|薬
 member|名|会員
@@ -361,7 +361,7 @@ neighbor|名|隣人
 network|名|ネットワーク
 nutrition|名|栄養
 object|名|物
-officer|名|役人
+officer|名|役人 / 警官 / 将校
 operation|名|手術 / 操作
 option|名|選択肢
 orbit|名|軌道
@@ -373,12 +373,12 @@ pain|名|痛み
 panel|名|委員会 / 板
 parade|名|パレード
 partner|名|相棒
-passage|名|通路
+passage|名|通路 / (文章の)一節 / 通過
 path|名|小道
 pattern|名|模様
 payment|名|支払い
 penalty|名|罰
-performance|名|公演
+performance|名|公演 / 演技・演奏 / 性能・成績
 period|名|期間
 permission|名|許可
 personality|名|性格
@@ -399,9 +399,9 @@ pressure|名|圧力
 prize|名|賞
 process|名|過程
 product|名|製品
-profession|名|職業
+profession|名|専門職 / 職業
 progress|名|進歩
-promotion|名|昇進
+promotion|名|昇進 / 販売促進
 property|名|財産
 proposal|名|提案
 prospect|名|見込み
@@ -409,20 +409,20 @@ publication|名|出版
 purpose|名|目的
 range|名|範囲
 rate|名|率
-ratio|名|割合
+ratio|名|比率
 reaction|名|反応
-region|名|地域
+region|名|地方 / 地域
 relationship|名|関係
 religion|名|宗教
 remark|名|発言
 report|名|報告
 reputation|名|評判
-request|名|要求
+request|名|依頼 / 要請
 resident|名|住民
 resort|名|行楽地
 response|名|返答
 retirement|名|退職
-revenue|名|歳入
+revenue|名|収益 / 歳入
 reward|名|報酬
 rhythm|名|リズム
 route|名|道筋
@@ -433,11 +433,11 @@ sample|名|見本
 satellite|名|衛星
 scene|名|場面
 section|名|部分
-security|名|安全
-sentence|名|文
+security|名|安全 / 警備
+sentence|名|文 / 判決
 series|名|連続
-service|名|奉仕
-session|名|会期
+service|名|サービス / 奉仕
+session|名|会期 / (活動の)集まり・時間
 setting|名|設定
 shelter|名|避難所
 shift|名|交代
@@ -456,18 +456,18 @@ standard|名|基準
 state|名|状態 / 州
 status|名|地位
 steam|名|蒸気
-stock|名|在庫
+stock|名|在庫 / 株
 storage|名|保管
 strategy|名|戦略
 stress|名|ストレス
 structure|名|構造
-subject|名|主題
+subject|名|主題 / 科目
 substance|名|物質
 success|名|成功
 surface|名|表面
 surroundings|名|周囲の状況
 symbol|名|象徴
-system|名|制度
+system|名|制度 / 体系
 talent|名|才能
 target|名|的
 task|名|仕事
@@ -495,7 +495,7 @@ victim|名|犠牲者
 view|名|眺め
 violence|名|暴力
 virus|名|ウイルス
-vision|名|視力
+vision|名|視力 / 展望
 voice|名|声
 warning|名|警告
 wealth|名|富
@@ -512,14 +512,14 @@ accurate|形|正確な
 active|形|活動的な
 actual|形|実際の
 additional|形|追加の
-adequate|形|十分な
+adequate|形|適切な / 必要を満たす程度の
 advanced|形|進んだ
 aggressive|形|攻撃的な
 alive|形|生きている
 ambitious|形|野心的な
-amazing|形|驚くべき
+amazing|形|驚くべき / すばらしい
 annual|形|年1回の
-apparent|形|明らかな
+apparent|形|明らかな / 見かけ上の
 appropriate|形|適切な
 artificial|形|人工の
 automatic|形|自動の
@@ -540,14 +540,14 @@ clever|形|賢い
 comfortable|形|快適な
 commercial|形|商業の
 compact|形|小型の
-complex|形|複雑な
-concerned|形|心配している
+complex|形|複雑な / 複合の
+concerned|形|心配している / 関係している
 confident|形|自信のある
 confused|形|混乱した
 conscious|形|意識している
 constant|形|絶え間ない
 content|形|満足している
-contrary|形|反対の
+contrary|形|逆の / 相反する
 convinced|形|確信している
 critical|形|批判的な / 重大な
 cruel|形|残酷な
@@ -589,7 +589,7 @@ false|形|偽の
 famous|形|有名な
 fatal|形|致命的な
 financial|形|財政の
-fit|形|健康な
+fit|形|健康な / 適した
 flexible|形|柔軟な
 fond|形|好きである
 fragile|形|壊れやすい
@@ -597,7 +597,7 @@ frequent|形|頻繁な
 fresh|形|新鮮な
 friendly|形|親しみやすい
 frightened|形|おびえた
-fundamental|形|基本的な
+fundamental|形|根本的な
 gentle|形|優しい
 genuine|形|本物の
 grateful|形|感謝している
@@ -616,7 +616,7 @@ immediate|形|即座の
 incredible|形|信じられない
 individual|形|個々の
 innocent|形|無実の
-intelligent|形|知的な
+intelligent|形|聡明な / 知能の高い
 intense|形|激しい
 joint|形|共同の
 keen|形|熱心な
@@ -627,10 +627,10 @@ lonely|形|孤独な
 loose|形|ゆるい
 loyal|形|忠実な
 major|形|主要な
-minor|形|小さい方の
-massive|形|巨大な
+minor|形|小さい方の / 重要でない
+massive|形|巨大な / 重量感のある
 mature|形|成熟した
-mild|形|穏やかな
+mild|形|穏やかな / 温和な
 miserable|形|惨めな
 moral|形|道徳的な
 mutual|形|相互の
@@ -643,13 +643,13 @@ neutral|形|中立の
 nuclear|形|核の
 numerous|形|多数の
 obvious|形|明らかな
-odd|形|奇妙な
-offensive|形|無礼な
+odd|形|変な / 奇数の
+offensive|形|不快な / 無礼な / 攻撃的な
 ongoing|形|進行中の
 opposite|形|反対の
 original|形|最初の / 独創的な
 outstanding|形|傑出した
-overall|形|全体の
+overall|形|全体的な / 総合の
 overseas|形|海外の
 painful|形|痛い
 partial|形|部分的な
@@ -676,15 +676,15 @@ slight|形|わずかな
 solid|形|固体の / 頑丈な
 sore|形|ひりひり痛む
 spare|形|予備の
-specific|形|特定の
+specific|形|特定の / 具体的な
 steady|形|安定した
 steep|形|急な
 stiff|形|固い
 stupid|形|愚かな
 sufficient|形|十分な
-superior|形|優れた
-surprising|形|驚くべき
-tender|形|優しい
+superior|形|より優れた / 上位の
+surprising|形|意外な
+tender|形|優しい / 柔らかい
 thick|形|厚い
 thin|形|薄い
 tiny|形|とても小さい
@@ -703,7 +703,7 @@ visible|形|目に見える
 vital|形|極めて重要な
 vivid|形|鮮やかな
 voluntary|形|自発的な
-wise|形|賢い
+wise|形|賢明な
 worthwhile|形|価値のある
 abroad|副|海外に
 accordingly|副|それに応じて
@@ -745,14 +745,14 @@ nowadays|副|近頃
 partly|副|部分的に
 personally|副|個人的には
 possibly|副|もしかすると
-practically|副|実際上
+practically|副|実際上 / ほとんど
 precisely|副|正確に
 presumably|副|おそらく
 previously|副|以前に
 probably|副|たぶん
-promptly|副|即座に
+promptly|副|迅速に / すばやく
 purely|副|純粋に
-quite|副|かなり
+quite|副|かなり / まったく
 readily|副|快く
 relatively|副|比較的
 roughly|副|おおよそ
@@ -760,13 +760,13 @@ secretly|副|秘密に
 separately|副|別々に
 similarly|副|同様に
 simply|副|単に
-solely|副|単独で
+solely|副|もっぱら / ただ~だけ
 somewhat|副|いくぶん
 specially|副|特別に
 steadily|副|着実に
 strongly|副|強く
 subsequently|副|その後に
-supposedly|副|たぶん
+supposedly|副|(一般に)~と思われているが
 therefore|副|それゆえ
 thus|副|したがって
 tightly|副|きつく

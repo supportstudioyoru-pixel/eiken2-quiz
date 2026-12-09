@@ -135,6 +135,7 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
 
 <script src="words-more.js?v=2"></script>
 <script src="idioms.js?v=2"></script>
+<script src="words-exam.js?v=1"></script>
 <script>
 // 形式: 英単語|品詞(動/名/形/副)|日本語
 const RAW = `
@@ -513,7 +514,7 @@ unfortunately|副|残念ながら
 usually|副|普通は
 whenever|副|~するときはいつでも
 `;
-const WORDS = [RAW,typeof RAW_MORE==="string"?RAW_MORE:"",typeof RAW_IDIOM==="string"?RAW_IDIOM:""].map(s=>s.trim()).filter(Boolean).join("\n").split("\n").map(l=>{const [en,pos,ja]=l.split("|");return {en,pos,ja};})
+const WORDS = [RAW,typeof RAW_MORE==="string"?RAW_MORE:"",typeof RAW_IDIOM==="string"?RAW_IDIOM:"",typeof RAW_EXAM==="string"?RAW_EXAM:""].map(s=>s.trim()).filter(Boolean).join("\n").split("\n").map(l=>{const [en,pos,ja]=l.split("|");return {en,pos,ja};})
   // 同じ綴り・同じ品詞の重複を除外
   .filter((w,i,a)=>a.findIndex(x=>x.en===w.en&&x.pos===w.pos)===i);
 const POSNAME={動:"動詞",名:"名詞",形:"形容詞",副:"副詞",熟:"イディオム"};

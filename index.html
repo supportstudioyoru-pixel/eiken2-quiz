@@ -108,8 +108,8 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
 </section>
 </main>
 
-<script src="words-more.js"></script>
-<script src="idioms.js"></script>
+<script src="words-more.js?v=2"></script>
+<script src="idioms.js?v=2"></script>
 <script>
 // 形式: 英単語|品詞(動/名/形/副)|日本語
 const RAW = `
@@ -520,7 +520,10 @@ function refreshHome(){
   $("startWeak").classList.toggle("hidden",weak.size===0);
   $("startWeak").textContent=`苦手な単語だけ練習(${weak.size}語)`;
   const b=best[sel.mode];
-  $("stat").textContent=`収録 ${WORDS.length}語`+(b!=null?` ／ 最高正答率 ${b}%`:"");
+  const n=WORDS.filter(w=>sel.pos==="all"||w.pos===sel.pos).length;
+  const idi=WORDS.filter(w=>w.pos==="熟").length;
+  const info=sel.pos==="all"?`収録 ${WORDS.length}語(単語 ${WORDS.length-idi}・イディオム ${idi})`:`${POSNAME[sel.pos]} ${n}語(全収録 ${WORDS.length}語)`;
+  $("stat").textContent=info+(b!=null?` ／ 最高正答率 ${b}%`:"");
 }
 
 function startQuiz(pool,mode){
@@ -603,7 +606,7 @@ $("startWeak").onclick=()=>{
 $("retryWrong").onclick=()=>startQuiz(wrongs.slice(),lastMode);
 $("home2").onclick=()=>{refreshHome();show("home");};
 $("quit").onclick=()=>{if(confirm("クイズをやめますか?")){refreshHome();show("home");}};
-["modeSeg"].forEach(id=>$(id).addEventListener("click",refreshHome));
+["modeSeg","posSeg"].forEach(id=>$(id).addEventListener("click",refreshHome));
 refreshHome();
 </script>
 </body>

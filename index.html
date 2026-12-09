@@ -26,7 +26,7 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
 .bar i{display:block;height:100%;background:var(--main);width:0;transition:width .25s}
 .meta{display:flex;justify-content:space-between;color:var(--sub);font-size:.85rem;margin-bottom:10px}
 .q{font-size:2rem;font-weight:800;text-align:center;margin:18px 0 4px;word-break:break-word}
-.q.ja{font-size:1.5rem}
+.q.ja,.q.long{font-size:1.5rem}
 .pos{text-align:center;color:var(--sub);font-size:.85rem;margin-bottom:14px}
 .opts{display:grid;gap:10px}
 .opt{min-height:56px;padding:12px 14px;border:2px solid var(--line);background:#fff;border-radius:14px;font-size:1.05rem;text-align:left;color:var(--text)}
@@ -58,13 +58,14 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
     </div>
   </div>
   <div class="card">
-    <h2>品詞</h2>
+    <h2>種類</h2>
     <div class="seg" id="posSeg">
       <button data-v="all" class="on">すべて</button>
       <button data-v="動">動詞</button>
       <button data-v="名">名詞</button>
       <button data-v="形">形容詞</button>
       <button data-v="副">副詞</button>
+      <button data-v="熟">イディオム</button>
     </div>
   </div>
   <div class="card">
@@ -108,6 +109,7 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
 </main>
 
 <script src="words-more.js"></script>
+<script src="idioms.js"></script>
 <script>
 // 形式: 英単語|品詞(動/名/形/副)|日本語
 const RAW = `
@@ -486,10 +488,10 @@ unfortunately|副|残念ながら
 usually|副|普通は
 whenever|副|~するときはいつでも
 `;
-const WORDS = (RAW.trim()+"\n"+(typeof RAW_MORE==="string"?RAW_MORE.trim():"")).trim().split("\n").map(l=>{const [en,pos,ja]=l.split("|");return {en,pos,ja};})
+const WORDS = [RAW,typeof RAW_MORE==="string"?RAW_MORE:"",typeof RAW_IDIOM==="string"?RAW_IDIOM:""].map(s=>s.trim()).filter(Boolean).join("\n").split("\n").map(l=>{const [en,pos,ja]=l.split("|");return {en,pos,ja};})
   // 同じ綴り・同じ品詞の重複を除外
   .filter((w,i,a)=>a.findIndex(x=>x.en===w.en&&x.pos===w.pos)===i);
-const POSNAME={動:"動詞",名:"名詞",形:"形容詞",副:"副詞"};
+const POSNAME={動:"動詞",名:"名詞",形:"形容詞",副:"副詞",熟:"イディオム"};
 
 const $=id=>document.getElementById(id);
 const sel={mode:"en2ja",pos:"all",num:"10"};
@@ -537,6 +539,7 @@ function render(){
   const q=$("qtext");
   q.textContent=mode==="en2ja"?w.en:w.ja;
   q.classList.toggle("ja",mode==="ja2en");
+  q.classList.toggle("long",q.textContent.length>12);
   $("qpos").textContent=`【${POSNAME[w.pos]}】`;
   // 誤答選択肢:同じ品詞から優先、答えと同じ表示文字列は除外
   const ans=mode==="en2ja"?w.ja:w.en;

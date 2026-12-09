@@ -87,16 +87,17 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
   </div>
   <button class="btn" id="start">スタート</button>
   <button class="btn sub hidden" id="startWeak">苦手な単語だけ練習</button>
-  <button class="btn sub" id="openHist">まちがえた履歴</button>
+  <button class="btn sub" id="openHist">学習履歴</button>
   <p class="stat" id="stat"></p>
 </section>
 
 <section id="hist" class="hidden">
   <div class="card">
-    <h2>まちがえた履歴</h2>
+    <h2>学習履歴</h2>
     <div class="seg" id="histSeg">
-      <button data-v="all" class="on">すべて</button>
-      <button data-v="w">未克服のみ</button>
+      <button data-v="miss" class="on">ミスした語</button>
+      <button data-v="w">未克服</button>
+      <button data-v="m">習得済み</button>
     </div>
     <ul class="hlist" id="histList"></ul>
     <p class="empty hidden" id="histEmpty">該当する履歴はありません</p>
@@ -525,16 +526,19 @@ const store={
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 };
-// まちがえ履歴: {キー:{w:ミス回数, c:その後の正解回数, t:最終ミス時刻, l:直近の結果("w"=ミス/"c"=正解)}}
+// 学習履歴: {キー:{w:ミス回数, c:正解回数, s:直近のミス以降の連続正解数, t:最終ミス時刻, u:最終回答時刻, l:直近の結果("w"=ミス/"c"=正解)}}
+// 連続正解数 s が MASTER 以上になった語は「習得済み」として通常の出題から外す
+const MASTER=2;
 let hist=store.get("eiken2_hist",{});
-store.get("eiken2_weak",[]).forEach(k=>{if(!hist[k])hist[k]={w:1,c:0,t:0,l:"w"};}); // 旧「苦手」データを引き継ぎ
+store.get("eiken2_weak",[]).forEach(k=>{if(!hist[k])hist[k]={w:1,c:0,s:0,t:0,l:"w"};}); // 旧「苦手」データを引き継ぎ
 store.set("eiken2_weak",[]);
 const saveHist=()=>store.set("eiken2_hist",hist);
-const weakCount=()=>Object.keys(hist).filter(k=>hist[k].l==="w").length;
+const streak=h=>h?(h.s!==undefined?h.s:(h.l==="c"?1:0)):0; // 旧データ(sなし)は直近が正解なら1回扱い
 let best=store.get("eiken2_best",{});
 let qs=[],idx=0,score=0,wrongs=[],answered=false,lastMode="en2ja";
 
 const key=w=>w.en+"|"+w.pos;
+const isMastered=w=>streak(hist[key(w)])>=MASTER;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 function show(id){["home","quiz","result","hist"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
 
@@ -548,14 +552,16 @@ function bindSeg(id,k){
 bindSeg("modeSeg","mode");bindSeg("posSeg","pos");bindSeg("numSeg","num");
 
 function refreshHome(){
-  $("startWeak").classList.toggle("hidden",weakCount()===0);
-  $("startWeak").textContent=`苦手な単語だけ練習(${weakCount()}語)`;
-  $("openHist").textContent=`まちがえた履歴(${histRows("all").length}語)`;
+  const weak=histRows("w").length,miss=histRows("miss").length,mas=histRows("m").length;
+  $("startWeak").classList.toggle("hidden",weak===0);
+  $("startWeak").textContent=`苦手な単語だけ練習(${weak}語)`;
+  $("openHist").textContent=`学習履歴(ミス ${miss}語・習得済み ${mas}語)`;
   const b=best[sel.mode];
-  const n=WORDS.filter(w=>sel.pos==="all"||w.pos===sel.pos).length;
+  const inSel=WORDS.filter(w=>sel.pos==="all"||w.pos===sel.pos);
+  const n=inSel.length,m=inSel.filter(isMastered).length;
   const idi=WORDS.filter(w=>w.pos==="熟").length;
   const info=sel.pos==="all"?`収録 ${WORDS.length}語(単語 ${WORDS.length-idi}・イディオム ${idi})`:`${POSNAME[sel.pos]} ${n}語(全収録 ${WORDS.length}語)`;
-  $("stat").textContent=info+(b!=null?` ／ 最高正答率 ${b}%`:"");
+  $("stat").textContent=info+` ／ 習得済み ${m}語(出題対象 ${n-m}語)`+(b!=null?` ／ 最高正答率 ${b}%`:"");
 }
 
 function startQuiz(pool,mode){
@@ -601,8 +607,9 @@ function choose(btn,ok,w,box){
   if(answered)return;answered=true;
   const ans=lastMode==="en2ja"?w.ja:w.en;
   [...box.children].forEach(b=>{b.disabled=true;if(b.textContent===ans)b.classList.add("ok");});
-  if(ok){score++;const h=hist[key(w)];if(h){h.c++;h.l="c";}$("fb").textContent="⭕ 正解!";$("fb").className="fb ok";}
-  else{btn.classList.add("ng");wrongs.push(w);const h=hist[key(w)]||(hist[key(w)]={w:0,c:0,t:0,l:"w"});h.w++;h.t=Date.now();h.l="w";$("fb").textContent=`❌ 正解は「${ans}」(${w.en} = ${w.ja})`;$("fb").className="fb ng";}
+  if(ok){score++;const h=hist[key(w)]||(hist[key(w)]={w:0,c:0,s:0,t:0,l:"c"});h.c=(h.c||0)+1;h.s=streak(h)+1;h.l="c";h.u=Date.now();
+    $("fb").textContent=h.s===MASTER?`⭕ 正解!🎓 ${MASTER}回正解で習得済みになりました`:"⭕ 正解!";$("fb").className="fb ok";}
+  else{btn.classList.add("ng");wrongs.push(w);const h=hist[key(w)]||(hist[key(w)]={w:0,c:0,s:0,t:0,l:"w"});h.w++;h.s=0;h.t=Date.now();h.u=h.t;h.l="w";$("fb").textContent=`❌ 正解は「${ans}」(${w.en} = ${w.ja})`;$("fb").className="fb ng";}
   saveHist();
   $("sc").textContent=`正解 ${score}`;
   $("next").textContent=idx===qs.length-1?"結果を見る":"次へ";
@@ -626,7 +633,8 @@ function finish(){
 }
 
 $("start").onclick=()=>{
-  let pool=WORDS.filter(w=>sel.pos==="all"||w.pos===sel.pos);
+  let pool=WORDS.filter(w=>(sel.pos==="all"||w.pos===sel.pos)&&!isMastered(w));
+  if(!pool.length){alert("この種類の語はすべて習得済みです。学習履歴の「習得済み」から出題に戻せます。");return;}
   const n=+sel.num;
   pool=shuffle(pool);if(n>0)pool=pool.slice(0,n);
   startQuiz(pool,sel.mode);
@@ -640,14 +648,17 @@ $("home2").onclick=()=>{refreshHome();show("home");};
 $("quit").onclick=()=>{if(confirm("クイズをやめますか?")){refreshHome();show("home");}};
 ["modeSeg","posSeg"].forEach(id=>$(id).addEventListener("click",refreshHome));
 
-// ---- まちがえた履歴 ----
+// ---- 学習履歴 ----
+// f: "miss"=ミスしたことのある語 / "w"=ミスした語のうち未習得 / "m"=習得済み(ミスなしで2回正解した語を含む)
 function histRows(f){
   const map=new Map(WORDS.map(w=>[key(w),w]));
-  return Object.keys(hist).filter(k=>map.has(k)&&(f==="all"||hist[k].l==="w"))
-    .map(k=>({k,w:map.get(k),h:hist[k]})).sort((a,b)=>b.h.t-a.h.t);
+  const ok=h=>f==="m"?streak(h)>=MASTER:(h.w>0&&(f==="miss"||streak(h)<MASTER));
+  const when=h=>f==="m"?(h.u||0):(h.t||0);
+  return Object.keys(hist).filter(k=>map.has(k)&&ok(hist[k]))
+    .map(k=>({k,w:map.get(k),h:hist[k]})).sort((a,b)=>when(b.h)-when(a.h));
 }
 const fmtDate=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()}`;};
-sel.hist="all";
+sel.hist="miss";
 function renderHist(){
   const rows=histRows(sel.hist);
   const ul=$("histList");ul.innerHTML="";
@@ -659,11 +670,24 @@ function renderHist(){
     const b=document.createElement("b");b.textContent=w.en;
     const s=document.createElement("span");s.textContent=`${w.ja}(${POSNAME[w.pos]})`;
     const m=document.createElement("small");
-    m.textContent=`ミス ${h.w}回`+(h.t?` ・最終 ${fmtDate(h.t)}`:"")+(h.l==="c"?" ・✅克服":"");
+    const st=streak(h),parts=[];
+    if(h.w)parts.push(`ミス ${h.w}回`);
+    if(h.t)parts.push(`最終ミス ${fmtDate(h.t)}`);
+    if(st>=MASTER)parts.push(`🎓習得済み(正解 ${h.c||st}回)`);
+    else if(h.l==="c")parts.push(`あと${MASTER-st}回正解で習得`);
+    m.textContent=parts.join(" ・");
     main.append(b,s,m);
     const del=document.createElement("button");
-    del.className="hdel";del.textContent="×";del.setAttribute("aria-label",`${w.en}を履歴から削除`);
-    del.onclick=()=>{delete hist[k];saveHist();renderHist();};
+    const inMastered=sel.hist==="m";
+    del.className="hdel";
+    del.textContent=inMastered?"↩":"×";
+    del.setAttribute("aria-label",inMastered?`${w.en}を出題に戻す`:`${w.en}を履歴から削除`);
+    del.title=inMastered?"出題に戻す":"履歴から削除";
+    del.onclick=()=>{
+      if(inMastered){h.s=0;if(!h.w)delete hist[k];}   // 習得を取り消して出題対象に戻す(ミス履歴は残す)
+      else delete hist[k];
+      saveHist();renderHist();
+    };
     li.append(main,del);ul.appendChild(li);
   });
   $("histPractice").textContent=`この一覧から出題(${rows.length}語)`;
@@ -673,7 +697,7 @@ $("histSeg").addEventListener("click",renderHist);
 $("openHist").onclick=()=>{renderHist();show("hist");};
 $("histBack").onclick=()=>{refreshHome();show("home");};
 $("histPractice").onclick=()=>{const pool=histRows(sel.hist).map(r=>r.w);if(pool.length)startQuiz(pool,sel.mode);};
-$("histClear").onclick=()=>{if(confirm("まちがえた履歴をすべて消しますか?(元に戻せません)")){hist={};saveHist();renderHist();}};
+$("histClear").onclick=()=>{if(confirm("学習履歴(ミスの記録と習得済みの語)をすべて消しますか?(元に戻せません)")){hist={};saveHist();renderHist();}};
 refreshHome();
 </script>
 </body>
